@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerConnect | Premium Job Portal</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- AUTHENTICATION VIEW -->
+  <div id="auth-view" class="split-layout">
+    <!-- LEFT SIDE: Branding -->
+    <div class="split-left">
+      <div class="brand-content">
+        <h1>Career<span>Connect</span></h1>
+        <p>Smart Job Portal for Students.<br>AI Guidance & Premium Skill Learning.</p>
+        <div class="brand-illustration">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: Forms -->
+    <div class="split-right">
+      <div class="form-container">
+        
+        <!-- Role Selection -->
+        <div id="roleSelect" class="form-section active">
+          <h2>Welcome! Who are you?</h2>
+          <p class="subtitle">Select your role to get started</p>
+          <div class="cards-wrapper">
+            <div class="role-card" onclick="showForm('register')">
+              <i class="fa-solid fa-user-graduate"></i>
+              <h3>Student</h3>
+            </div>
+            <div class="role-card" onclick="showForm('recruiterLogin')">
+              <i class="fa-solid fa-briefcase"></i>
+              <h3>Recruiter</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Registration -->
+        <div id="register" class="form-section hidden">
+          <button class="back-btn" onclick="showForm('roleSelect')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <h2>Student Registration</h2>
+          <p class="subtitle">Create an account to start your journey.</p>
+          
+          <div class="input-group">
+            <input type="text" id="name" placeholder="Full Name" required>
+          </div>
+          <div class="input-group">
+            <input type="email" id="email" placeholder="Email" required>
+          </div>
+          <div class="input-group">
+            <input type="password" id="password" placeholder="Password" required>
+          </div>
+          <div class="input-row">
+            <div class="input-group w-50">
+              <input type="text" id="branch" placeholder="Branch" required>
+            </div>
+            <div class="input-group w-50">
+              <input type="number" step="0.1" id="cgpa" placeholder="CGPA" required>
+            </div>
+          </div>
+          <div class="input-group">
+            <input type="text" id="skills" placeholder="Skills (comma separated)" required>
+          </div>
+          <div class="input-group">
+            <input type="text" id="city" placeholder="City" required>
+          </div>
+
+          <button class="primary-btn w-100" onclick="registerUser()" id="regBtn">
+            <span id="regText">Register & Send OTP</span>
+            <span class="loader hidden" id="regLoader"></span>
+          </button>
+          <p class="switch-link">Already have an account? <span onclick="showForm('studentLogin')">Login here</span></p>
+        </div>
+
+        <!-- Student Login -->
+        <div id="studentLogin" class="form-section hidden">
+          <button class="back-btn" onclick="showForm('register')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <h2>Student Login</h2>
+          <div class="input-group">
+            <input type="email" id="loginEmail" placeholder="Email" required>
+          </div>
+          <div class="input-group">
+            <input type="password" id="loginPassword" placeholder="Password" required>
+          </div>
+          <button class="primary-btn w-100" onclick="loginUser()">Login</button>
+        </div>
+
+        <!-- OTP Verification -->
+        <div id="otpSection" class="form-section hidden">
+          <h2>Verify Your Email</h2>
+          <p class="subtitle">We've sent a 4-digit code to your email.</p>
+          <div class="input-group otp-group">
+            <input type="text" id="otpInput" maxlength="4" placeholder="••••" class="otp-input text-center">
+          </div>
+          <p id="otpMsg" class="error-text hidden"></p>
+          <button class="primary-btn w-100" onclick="verifyOTP()">Verify Account</button>
+        </div>
+
+        <!-- Recruiter Login -->
+        <div id="recruiterLogin" class="form-section hidden">
+          <button class="back-btn" onclick="showForm('roleSelect')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <h2>Recruiter Login</h2>
+          <p class="subtitle">Sign in to post jobs & hire talents.</p>
+          
+          <div class="input-group">
+            <input type="email" id="rEmail" placeholder="Company Email" required>
+          </div>
+          <div class="input-group">
+            <input type="password" id="rPassword" placeholder="Password" required>
+          </div>
+
+          <button class="primary-btn w-100" onclick="recruiterLogin()">Access Dashboard</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboard-view" class="dashboard-layout hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Career<span>Connect</span></h2>
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li class="nav-item active" onclick="navigate('tab-jobs')" id="nav-jobs">
+            <i class="fa-solid fa-briefcase"></i> <span>Explore Jobs</span>
+          </li>
+          <li class="nav-item" onclick="navigate('tab-apps')" id="nav-apps">
+            <i class="fa-solid fa-file-contract"></i> <span>Applications</span>
+          </li>
+          <li class="nav-item" onclick="navigate('tab-resume')" id="nav-resume">
+            <i class="fa-solid fa-file-lines"></i> <span>Resume Builder</span>
+          </li>
+          <li class="nav-item" onclick="navigate('tab-courses')" id="nav-courses">
+            <i class="fa-solid fa-graduation-cap"></i> <span>Free Resources</span>
+          </li>
+          <li class="nav-item" onclick="navigate('tab-ai')" id="nav-ai">
+            <i class="fa-solid fa-robot"></i> <span>AI Assistant</span>
+          </li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-power-off"></i> Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="greeting">
+          <h2 id="welcomeText">Welcome back! 👋</h2>
+        </div>
+        <div class="user-profile">
+          <div class="avatar"><i class="fa-solid fa-user"></i></div>
+          <span id="userNameDisplay">Student</span>
+        </div>
+      </header>
+
+      <div class="content-area">
+        
+        <!-- Tab: Jobs -->
+        <section id="tab-jobs" class="tab-content active view-section">
+          <div class="section-header">
+            <h3>Recommended Opportunities</h3>
+            <button class="secondary-btn" onclick="fetchJobs()"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+          </div>
+          <div class="jobs-grid" id="jobList">
+            <!-- Jobs injected via JS -->
+            <div class="empty-state">Loading jobs...</div>
+          </div>
+        </section>
+
+        <!-- Tab: Applications -->
+        <section id="tab-apps" class="tab-content hidden view-section">
+          <div class="section-header">
+            <h3>Application Tracking</h3>
+          </div>
+          <div class="table-container" id="appsList">
+             <!-- Apps injected via JS -->
+             <div class="empty-state">No applications found.</div>
+          </div>
+        </section>
+
+        <!-- Tab: Resume -->
+        <section id="tab-resume" class="tab-content hidden view-section">
+          <div class="section-header">
+            <h3>Build Your Resume</h3>
+          </div>
+          <div class="card form-card">
+            <div class="input-group">
+              <label>Education Details</label>
+              <input type="text" id="resEdu" placeholder="e.g. B.Tech Computer Science from XYZ College">
+            </div>
+            <div class="input-group">
+              <label>Key Projects</label>
+              <textarea id="resProj" rows="4" placeholder="Describe your key projects..."></textarea>
+            </div>
+            <div class="input-group">
+              <label>Certificates / Links</label>
+              <input type="text" id="resLinks" placeholder="Github, LinkedIn...">
+            </div>
+            <button class="primary-btn" onclick="saveResume()"><i class="fa-solid fa-floppy-disk"></i> Save & Generate PDF</button>
+          </div>
+        </section>
+
+        <!-- Tab: Courses/Resources -->
+        <section id="tab-courses" class="tab-content hidden view-section">
+          <div class="section-header">
+            <h3>Premium & Free Resources</h3>
+          </div>
+          <div class="resources-grid">
+            <div class="resource-card">
+              <div class="rc-icon free"><i class="fa-solid fa-laptop-house"></i></div>
+              <h4>Freelancing Masterclass</h4>
+              <p>Learn how to get your first client on Upwork and Fiverr.</p>
+              <span class="badge free">Free</span>
+              <button class="secondary-btn w-100 mt-10">Start Learning</button>
+            </div>
+            <div class="resource-card">
+              <div class="rc-icon premium"><i class="fa-solid fa-video"></i></div>
+              <h4>Video Editing Fundamentals</h4>
+              <p>Master Premiere Pro to do freelance video editing.</p>
+              <span class="badge premium">At Lowest Price</span>
+              <button class="primary-btn w-100 mt-10">Unlock Course</button>
+            </div>
+             <div class="resource-card">
+              <div class="rc-icon free"><i class="fa-solid fa-code"></i></div>
+              <h4>Full Stack Web Dev basics</h4>
+              <p>HTML, CSS, JS fundamentals for beginners.</p>
+              <span class="badge free">Free</span>
+              <button class="secondary-btn w-100 mt-10">Start Learning</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab: AI -->
+        <section id="tab-ai" class="tab-content hidden view-section">
+           <div class="section-header">
+            <h3>AI Career Guidance System</h3>
+          </div>
+          <div class="ai-container card">
+            <div class="ai-chatbox" id="aiChatbox">
+              <div class="chat-bubble ai">
+                Hello! I'm your AI career assistant. Ask me anything about jobs, skills, or resume building!
+              </div>
+            </div>
+            <div class="ai-input-area">
+              <input type="text" id="aiInput" placeholder="Message Career AI..." onkeypress="handleAIEnter(event)">
+              <button class="primary-btn" onclick="askAI()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
